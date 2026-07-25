@@ -1311,6 +1311,225 @@ hr.divider {
   margin-top: 2px;
 }
 
+/* ---------- Testimonials ---------- */
+.testimonial-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(260px, 1fr);
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x proximity;
+}
+
+@media (min-width: 900px) {
+  .testimonial-row {
+    grid-auto-flow row;
+    grid-template-columns: repeat(4, 1fr);
+    overflow-x: visible;
+  }
+}
+
+.testimonial-card {
+  scroll-snap-align: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.testimonial-stars {
+  display: flex;
+  gap: 3px;
+  color: var(--line-strong);
+}
+
+.testimonial-stars svg {
+  width: 16px;
+  height: 16px;
+}
+
+.testimonial-card p {
+  margin: 0;
+  color: var(--ink-faint);
+  font-style: italic;
+  font-size: 0.92rem;
+  flex: 1;
+}
+
+.testimonial-card cite {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--ink-faint);
+}
+
+.testimonial-card.is-cta {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: var(--dark-ink);
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.testimonial-card.is-cta h3 {
+  color: #fff;
+  margin-bottom: 0;
+  font-size: 1.1rem;
+}
+
+.testimonial-card.is-cta .btn {
+  margin-top: 4px;
+}
+
+.testimonial-card.is-cta .btn-secondary {
+  color: var(--dark-ink);
+  border-color: rgba(245, 242, 236, 0.35);
+}
+
+.testimonial-card.is-cta .btn-secondary:hover {
+  border-color: var(--dark-ink);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.review-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 26px 30px;
+}
+
+.review-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- Before / after comparison slider ---------- */
+.ba-slider {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg-alt);
+  box-shadow: var(--shadow-sm);
+}
+
+.ba-media {
+  position: absolute;
+  inset: 0;
+}
+
+.ba-before {
+  background: repeating-linear-gradient(135deg, #e3e1da 0px, #e3e1da 14px, #d6d3c9 14px, #d6d3c9 28px);
+  filter: grayscale(0.5);
+}
+
+.ba-after {
+  background: repeating-linear-gradient(135deg, var(--accent-soft) 0px, var(--accent-soft) 14px, #eec9ab 14px, #eec9ab 28px);
+  will-change: clip-path;
+}
+
+.ba-tag {
+  position: absolute;
+  bottom: 16px;
+  z-index: 2;
+  pointer-events: none;
+  background: rgba(27, 26, 23, 0.82);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.ba-tag-left {
+  left: 16px;
+}
+
+.ba-tag-right {
+  right: 16px;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #fff;
+  transform: translateX(-50%);
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ba-handle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+  box-shadow: var(--shadow-md);
+}
+
+.ba-handle svg {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  max-width: none;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+
+.ba-slider.is-focused .ba-handle::before {
+  box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-md);
+}
+
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.ba-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 100%;
+}
+
+.ba-range::-moz-range-thumb {
+  width: 2px;
+  height: 100%;
+  border: none;
+  opacity: 0;
+}
+
 /* ---------- Legal pages ---------- */
 .legal {
   max-width: 74ch;

@@ -73,6 +73,30 @@
     }
   }
 
+  /* Before / after comparison sliders */
+  document.querySelectorAll(".ba-slider").forEach(function (slider) {
+    var range = slider.querySelector(".ba-range");
+    var after = slider.querySelector(".ba-after");
+    var handle = slider.querySelector(".ba-handle");
+    if (!range || !after || !handle) return;
+
+    var update = function (value) {
+      after.style.clipPath = "inset(0 " + (100 - value) + "% 0 0)";
+      handle.style.left = value + "%";
+    };
+
+    update(range.value);
+    range.addEventListener("input", function () {
+      update(range.value);
+    });
+    range.addEventListener("focus", function () {
+      slider.classList.add("is-focused");
+    });
+    range.addEventListener("blur", function () {
+      slider.classList.remove("is-focused");
+    });
+  });
+
   /* Contact form: validation + AJAX submit to Formspree */
   var form = document.getElementById("contact-form");
   if (form) {
