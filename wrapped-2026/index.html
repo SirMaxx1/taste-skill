@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Claude Code Wrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal year-end poster, upbeat but tidy
+   IDEA a year-in-review gig poster: one bold ground, big numbers, a calendar strip
+   PICTURE a 12-month strip where every session is a stacked disc, April towering
+   COLOUR cobalt ground, white ink, hot pink accent, pale lilac support; one palette both themes
+   TYPE Archivo Black display + Archivo text
+   LAYOUT hero title over full-width month strip; stat row; then bands of story; phone stacks */
+:root{color-scheme:dark;--bg:#2533e6;--deep:#141c8f;--ink:#ffffff;--soft:#c9cdff;--pink:#ff8fb8;--lil:#e4e6ff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.big{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,84px)}
+h2{font-size:clamp(28px,4vw,44px);margin-bottom:18px}
+p{margin:0 0 12px;max-width:62ch}
+.lede{font-size:18px;color:var(--soft);margin-top:14px}
+.pink{color:var(--pink)}
+/* month strip */
+.chart{position:relative;margin-top:clamp(28px,4vw,48px)}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(4px,1vw,12px);align-items:end}
+.mo{display:flex;flex-direction:column;align-items:center;gap:6px}
+.stack{display:flex;flex-direction:column-reverse;align-items:center;gap:clamp(3px,.6vw,6px);min-height:clamp(150px,20vw,230px);justify-content:flex-start;width:100%;border-bottom:3px solid var(--ink);padding-bottom:6px}
+.disc{width:min(100%,52px);aspect-ratio:1;border-radius:50%;background:var(--ink);box-shadow:inset -5px -6px 0 rgba(37,51,230,.25);animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.disc.hot{background:var(--pink)}
+.disc.now{background:transparent;border:3px dashed var(--ink);box-shadow:none}
+.ml{font-weight:700;font-size:14px;color:var(--soft)}
+.ml.on{color:var(--ink)}
+.note{position:absolute;left:calc(100%/12*4 + 8px);top:0;font-size:15px;line-height:1.35;max-width:15em;border-left:2px solid var(--pink);padding-left:10px}
+.note b{color:var(--pink)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.disc{animation:none}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:2px;background:var(--deep)}
+.stat{background:var(--deep);padding:24px max(2vw,16px)}
+.stat .big{font-size:clamp(48px,6vw,72px);color:var(--pink)}
+.stat span{display:block;font-weight:500;color:var(--lil)}
+/* story bands */
+.deep{background:var(--deep)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.persona{font-family:"Archivo Black",sans-serif;font-size:clamp(36px,5vw,60px);line-height:1;color:var(--pink);margin:6px 0 16px}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.list li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.3)}
+.list time{font-weight:700;white-space:nowrap;color:var(--pink)}
+.list small{display:block;color:var(--soft);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--ink);color:var(--deep);border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:12px;align-items:center}
+.bar{height:28px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink)}
+.row.top .bar i{background:var(--pink)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.card{background:var(--bg);padding:22px;border-radius:6px}
+.deep .card{background:var(--bg)}
+.card .big{font-size:clamp(32px,4vw,44px);margin:4px 0 8px}
+.card h3{margin:0;font-size:16px;color:var(--lil);font-weight:700}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.note{position:static;margin-top:18px;max-width:none}.strip{display:grid}}
+@media(max-width:600px){.ml{font-size:13px}.list li{grid-template-columns:5.5em minmax(0,1fr)}.row{grid-template-columns:6em minmax(0,1fr) 2em}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Your 2026 in <span class="pink">11 sessions</span></h1>
+  <p class="lede">A year of building with Claude Code in the cloud, from a market-cap page in March to a Java game in November.</p>
+  <div class="chart"><div class="strip" id="strip"></div>
+  <p class="note" id="note"><b>16 April</b><br>4 sessions in one day, your busiest by far.</p></div>
+</div></header>
+
+<section class="stats" aria-label="Year in numbers">
+  <div class="stat"><div class="big">11</div><span>sessions this year</span></div>
+  <div class="stat"><div class="big">5</div><span>websites built</span></div>
+  <div class="stat"><div class="big">7</div><span>started from your iPhone</span></div>
+  <div class="stat"><div class="big">96</div><span>days, your longest break</span></div>
+</section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Your builder type</h2>
+    <div class="persona">The Website Maker</div>
+    <p>Half of your projects were websites, most of them for real local businesses: a dental practice, a car wash in Munich, a painter. You also built a tool that turns a company's branding into a website.</p>
+    <p>Between sites you made a Java learning game with 22 quests, wrote CLAUDE.md docs twice and checked a codebase's test coverage.</p>
+  </div>
+  <ul class="list" id="list"></ul>
+</div></section>
+
+<section class="band deep"><div class="wrap two">
+  <div>
+    <h2>Where you worked</h2>
+    <p>Mostly from your phone. You started 7 of 11 sessions on iPhone, including this one.</p>
+    <div class="rows" id="where"></div>
+  </div>
+  <div>
+    <h2>When you worked</h2>
+    <p>Mornings and lunchtime were your hours, in Berlin time.</p>
+    <div class="rows" id="when"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Moments of the year</h2>
+  <div class="cards">
+    <div class="card"><h3>Longest build</h3><div class="big">≈ 2 h</div><p>The car wash website for Munich, on 9 August.</p></div>
+    <div class="card"><h3>Fastest turnaround</h3><div class="big">≈ 1 min</div><p>A CLAUDE.md docs file on 16 April.</p></div>
+    <div class="card"><h3>Back-to-back</h3><div class="big">2 days</div><p>24 and 25 July: installed the taste skill, then redesigned a painter's website.</p></div>
+    <div class="card"><h3>First of the year</h3><div class="big">29 Mar</div><p>A page of the 50 largest companies by market cap.</p></div>
+  </div>
+</div></section>
+
+<footer class="band deep"><div class="wrap">
+  <p>Based on the 11 Claude Code cloud sessions on your account in 2026, up to 3 December. Chats on claude.ai and Claude Code runs on your own computer aren't included. Times are session start times; durations are first to last activity.</p>
+</div></footer>
+
+<script>
+{
+const S=[
+ ["2026-03-29","Top 50 companies by market cap page","Web","site",20],
+ ["2026-04-16","CLAUDE.md documentation","iPhone","docs",12],
+ ["2026-04-16","Test coverage analysis","iPhone","code",12],
+ ["2026-04-16","CLAUDE.md documentation","iPhone","docs",16],
+ ["2026-04-16","Website generator from company branding","iPhone","site",16],
+ ["2026-05-03","AI automation website for dental practices","iPhone","site",11],
+ ["2026-07-24","Taste skill installation","Desktop","tool",19],
+ ["2026-07-25","Painter website redesign","Desktop","site",10],
+ ["2026-08-09","Car wash website for Munich","Desktop","site",12],
+ ["2026-11-13","Pixel-Tycoon Java learning game","iPhone","game",9],
+ ["2026-12-03","Claude Wrapped","iPhone","now",8]
+];
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const by=M.map(()=>[]);
+S.forEach(s=>by[+s[0].slice(5,7)-1].push(s));
+let n=0;
+document.getElementById('strip').innerHTML=by.map((ss,i)=>`<div class="mo"><div class="stack">${ss.map(s=>`<div class="disc ${s[3]==='now'?'now':i===3?'hot':''}" style="animation-delay:${(n++)*70}ms" title="${s[1]}"></div>`).join('')}</div><div class="ml ${ss.length?'on':''}">${M[i]}</div></div>`).join('');
+const fmt=d=>{const [y,m,dd]=d.split('-');return `${+dd} ${M[+m-1]}`};
+const lab={site:'website',docs:'docs',code:'code',tool:'setup',game:'game',now:'today'};
+document.getElementById('list').innerHTML=S.map(s=>`<li><time>${fmt(s[0])}</time><div>${s[1]}<span class="tag">${lab[s[3]]}</span><small>from ${s[2]}</small></div></li>`).join('');
+const rows=(id,data)=>{const max=Math.max(...data.map(d=>d[1]));document.getElementById(id).innerHTML=data.map(d=>`<div class="row ${d[1]===max?'top':''}"><span>${d[0]}</span><div class="bar"><i style="width:${d[1]/max*100}%"></i></div><b>${d[1]}</b></div>`).join('')};
+rows('where',[["iPhone",7],["Desktop app",3],["Web",1]]);
+const slot=h=>h<12?"Morning":h<15?"Midday":h<18?"Afternoon":"Evening";
+const cnt={Morning:0,Midday:0,Afternoon:0,Evening:0};
+S.forEach(s=>cnt[slot(s[4])]++);
+rows('when',Object.entries(cnt).map(([k,v])=>[k==="Morning"?"Before 12":k==="Midday"?"12 to 3 pm":k==="Afternoon"?"3 to 6 pm":"After 6 pm",v]));
+}
+</script>
+</body>
+</html>
